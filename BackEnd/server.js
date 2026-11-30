@@ -1,8 +1,8 @@
-import "dotenv/config";
+import "./config/loadEnvironment.js";
 import express from "express";
 import cors from "cors";
-import { connectToAtlas } from "./src/config/connectToAtlas.js";
-import vaultRouter from "./src/routes/vaultRouter.js";
+import { connectToAtlas } from "./config/connectToAtlas.js";
+import vaultRouter from "./routes/vaultRouter.js";
 
 const API_PORT = 4000;
 const allowedClientOrigin = process.env.CLIENT_ORIGIN || "http://localhost:5173";
