@@ -1,6 +1,6 @@
 # GameVault
 
-**John Costea – Data Representation Project 2026 – ATU Computing and Digital Media**
+**Ionut Costea – Data Representation Project 2026 – ATU Computing and Digital Media**
 
 GameVault is a web app I'm building to keep track of my video game collection. For each game you can save a description, a poster image and a link to the game's page on GameSpot, so everything about a game is in one place. I picked games because I'm into game development (my final year project is a game), and a game library is a good fit for showing how data is stored, queried and shown on screen.
 
