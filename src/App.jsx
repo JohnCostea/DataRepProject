@@ -1,18 +1,24 @@
-import { Routes, Route } from "react-router-dom";
-import TopBar from "./components/TopBar";
-import ShelfPage from "./pages/ShelfPage";
-import MissingPage from "./pages/MissingPage";
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import GameNavbar from './components/GameNavbar.jsx'
+import Home from './components/Home.jsx'
+import GameLibrary from './components/GameLibrary.jsx'
+import AddGame from './components/AddGame.jsx'
+import PageNotFound from './components/PageNotFound.jsx'
 
-const App = () => (
-  <div className="app-shell">
-    <TopBar />
-    <main className="page-area">
-      <Routes>
-        <Route path="/" element={<ShelfPage />} />
-        <Route path="*" element={<MissingPage />} />
-      </Routes>
-    </main>
-  </div>
-);
+function App() {
+  return (
+    <BrowserRouter>
+      <GameNavbar />
+      <div className="container py-4">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/library" element={<GameLibrary />} />
+          <Route path="/add" element={<AddGame />} />
+          <Route path="*" element={<PageNotFound />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
+  )
+}
 
-export default App;
+export default App

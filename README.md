@@ -10,17 +10,17 @@ The app is built on the MERN stack: MongoDB, Express, React and Node.js.
 
 This is still a work in progress. So far I have:
 
-- [x] Set up the React front end with Vite
+- [x] Set up the React front end with Vite and React Bootstrap
 - [x] Set up an Express server running on port 4000
 - [x] Connected the server to a MongoDB Atlas database using Mongoose
-- [x] Created the game model, with validation on every field
-- [x] Added routes to list all games and add a new game
-- [x] Set up basic page routing (shelf page and a 404 page)
-- [ ] Get, update and delete routes for a single game
-- [ ] Add and edit forms
-- [ ] Search, filter and sort
-- [ ] Statistics page using MongoDB aggregation
-- [ ] Styling and layout
+- [x] Created the game schema
+- [x] Added routes to get all games, get one game and add a game
+- [x] Made pages for Home, My Games and Add Game, with routing between them
+- [x] The server makes a GameSpot search link from the title if no link is given
+- [ ] Delete a game
+- [ ] Edit a game
+- [ ] Search for a game by title
+- [ ] Final styling
 - [ ] User guide in the wiki
 
 ## What a game looks like in the database
@@ -29,58 +29,57 @@ This is still a work in progress. So far I have:
 |---|---|---|
 | title | String | required |
 | description | String | required |
-| posterUrl | String | link to a poster image |
-| gamespotUrl | String | has to be a gamespot.com link; if it's left blank, the server makes a GameSpot search link from the title |
-| genre | String | one of a fixed list (RPG, Shooter, Puzzle, ...) |
-| platforms | Array of Strings | e.g. PC, PlayStation, Nintendo Switch |
-| releaseYear | Number | 1970–2035 |
-| rating | Number | 0–10 |
-| playStatus | String | Backlog, Playing, Completed or Dropped |
-| isFavourite | Boolean | |
+| genre | String | picked from a dropdown (Action, RPG, Puzzle, ...) |
+| releaseYear | Number | |
+| rating | Number | 0 to 10 |
+| poster | String | link to a poster image |
+| gamespotLink | String | link to the game on GameSpot; if it's left empty the server makes a search link from the title |
 
 ## Project structure
 
-I kept the same layout we used in the labs: the React app is at the root of the repo and the server is in the `BackEnd` folder. Inside `BackEnd` I split the code into folders so each file does one job, rather than having everything in one server file.
+I kept the same layout we used in the labs: the React app is at the root of the repo and the server is in the `BackEnd` folder.
 
 ```
-├── src/                 React front end
-│   ├── api/             axios requests to the server
-│   ├── components/      TopBar, GameTile
-│   └── pages/           ShelfPage, MissingPage
 ├── BackEnd/
-│   ├── server.js        starts Express on port 4000
-│   ├── config/          loads .env and connects to MongoDB Atlas
-│   ├── models/          Mongoose schema for a game
-│   ├── controllers/     what each route actually does
-│   ├── routes/          which URL goes to which controller
-│   └── utils/           GameSpot link helpers
+│   └── server.cjs           Express server, Mongoose schema and all the API routes
+├── src/
+│   ├── main.jsx             starts React and loads Bootstrap
+│   ├── App.jsx              navbar and page routes
+│   ├── index.css            a few extra styles
+│   └── components/
+│       ├── GameNavbar.jsx   navigation bar
+│       ├── Home.jsx         welcome page
+│       ├── GameLibrary.jsx  loads the games from the server
+│       ├── GameGrid.jsx     lays out the list of games
+│       ├── GameCard.jsx     shows one game
+│       ├── AddGame.jsx      form to add a game
+│       └── PageNotFound.jsx shown for a URL that doesn't exist
 ├── index.html
 └── vite.config.js
 ```
 
 ## Running it
 
-You need Node.js and a MongoDB Atlas database.
+You need Node.js installed.
 
 1. Install everything:
    ```
    npm install
    ```
-2. Copy `BackEnd/.env.example` to `BackEnd/.env` and put your Atlas connection string in it.
-3. Start the server:
+2. Start the server:
    ```
    npm run server
    ```
-4. In a second terminal, start the React app:
+3. In a second terminal, start the React app:
    ```
    npm run dev
    ```
-5. Open http://localhost:5173
+4. Open http://localhost:5173
 
 ## API so far
 
 | Method | Route | What it does |
 |---|---|---|
-| GET | `/api/health` | checks the server is up |
-| GET | `/api/vault/games` | gets all games, newest first |
-| POST | `/api/vault/games` | adds a new game |
+| GET | `/api/games` | gets all the games |
+| GET | `/api/games/:id` | gets one game by its id |
+| POST | `/api/games` | adds a new game |

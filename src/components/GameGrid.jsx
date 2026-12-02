@@ -1,0 +1,13 @@
+import GameCard from './GameCard.jsx'
+
+function GameGrid(props) {
+  return (
+    <div className="game-grid">
+      {props.gameList.map((game) => (
+        <GameCard key={game._id} game={game} />
+      ))}
+    </div>
+  )
+}
+
+export default GameGrid
