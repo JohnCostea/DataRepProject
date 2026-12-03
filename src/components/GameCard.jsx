@@ -1,9 +1,20 @@
+import axios from 'axios'
 import Card from 'react-bootstrap/Card'
 import Button from 'react-bootstrap/Button'
 import Badge from 'react-bootstrap/Badge'
 
 function GameCard(props) {
   const game = props.game
+
+  const handleDelete = () => {
+    if (!window.confirm(`Delete ${game.title} from your vault?`)) {
+      return
+    }
+
+    axios.delete('http://localhost:4000/api/games/' + game._id)
+      .then(() => props.reloadGames())
+      .catch((error) => console.log('Could not delete game:', error))
+  }
 
   return (
     <Card className="h-100">
@@ -15,9 +26,14 @@ function GameCard(props) {
         </Card.Subtitle>
         {typeof game.rating === 'number' && <Badge bg="success" className="mb-2">{game.rating} / 10</Badge>}
         <Card.Text>{game.description}</Card.Text>
-        <Button href={game.gamespotLink} target="_blank" variant="danger" size="sm">
-          View on GameSpot
-        </Button>
+        <div className="d-flex gap-2">
+          <Button href={game.gamespotLink} target="_blank" variant="danger" size="sm">
+            View on GameSpot
+          </Button>
+          <Button variant="outline-secondary" size="sm" onClick={handleDelete}>
+            Delete
+          </Button>
+        </div>
       </Card.Body>
     </Card>
   )

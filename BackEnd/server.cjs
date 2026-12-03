@@ -61,6 +61,11 @@ app.post('/api/games', async (req, res) => {
     }
 });
 
+app.delete('/api/games/:id', async (req, res) => {
+    const deletedGame = await GameModel.findByIdAndDelete(req.params.id);
+    res.json({ message: 'Game removed from the vault', game: deletedGame });
+});
+
 app.listen(port, () => {
     console.log(`GameVault server listening on port ${port}`);
 });

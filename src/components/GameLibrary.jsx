@@ -18,7 +18,7 @@ function GameLibrary() {
   return (
     <div>
       <h2 className="mb-4">My Games</h2>
-      {games.length === 0 ? <p>No games yet. Add one to get started.</p> : <GameGrid gameList={games} />}
+      {games.length === 0 ? <p>No games yet. Add one to get started.</p> : <GameGrid gameList={games} reloadGames={loadGames} />}
     </div>
   )
 }

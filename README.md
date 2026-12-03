@@ -17,7 +17,7 @@ This is still a work in progress. So far I have:
 - [x] Added routes to get all games, get one game and add a game
 - [x] Made pages for Home, My Games and Add Game, with routing between them
 - [x] The server makes a GameSpot search link from the title if no link is given
-- [ ] Delete a game
+- [x] Delete a game (asks you to confirm first)
 - [ ] Edit a game
 - [ ] Search for a game by title
 - [ ] Final styling
@@ -83,3 +83,4 @@ You need Node.js installed.
 | GET | `/api/games` | gets all the games |
 | GET | `/api/games/:id` | gets one game by its id |
 | POST | `/api/games` | adds a new game |
+| DELETE | `/api/games/:id` | deletes a game by its id |
