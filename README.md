@@ -21,7 +21,7 @@ This is still a work in progress. So far I have:
 - [ ] Edit a game
 - [ ] Search for a game by title
 - [ ] Final styling
-- [ ] User guide in the wiki
+- [x] User guide in the wiki
 
 ## What a game looks like in the database
 
