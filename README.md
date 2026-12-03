@@ -58,6 +58,10 @@ I kept the same layout we used in the labs: the React app is at the root of the 
 └── vite.config.js
 ```
 
+## User guide
+
+There is a step-by-step guide for using GameVault, written for people who aren't technical, in the [project wiki](../../wiki). A copy is also in [docs/User-Guide.md](docs/User-Guide.md).
+
 ## Running it
 
 You need Node.js installed.
