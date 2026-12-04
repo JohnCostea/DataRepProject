@@ -18,7 +18,7 @@ This is still a work in progress. So far I have:
 - [x] Made pages for Home, My Games and Add Game, with routing between them
 - [x] The server makes a GameSpot search link from the title if no link is given
 - [x] Delete a game (asks you to confirm first)
-- [ ] Edit a game
+- [x] Edit a game
 - [ ] Search for a game by title
 - [ ] Final styling
 - [x] User guide in the wiki
@@ -53,6 +53,7 @@ I kept the same layout we used in the labs: the React app is at the root of the 
 │       ├── GameGrid.jsx     lays out the list of games
 │       ├── GameCard.jsx     shows one game
 │       ├── AddGame.jsx      form to add a game
+│       ├── EditGame.jsx     form to change a game
 │       └── PageNotFound.jsx shown for a URL that doesn't exist
 ├── index.html
 └── vite.config.js
@@ -87,4 +88,5 @@ You need Node.js installed.
 | GET | `/api/games` | gets all the games |
 | GET | `/api/games/:id` | gets one game by its id |
 | POST | `/api/games` | adds a new game |
+| PUT | `/api/games/:id` | updates a game by its id |
 | DELETE | `/api/games/:id` | deletes a game by its id |

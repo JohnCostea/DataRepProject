@@ -61,6 +61,29 @@ app.post('/api/games', async (req, res) => {
     }
 });
 
+app.put('/api/games/:id', async (req, res) => {
+    const { title, description, genre, releaseYear, rating, poster, gamespotLink } = req.body;
+
+    const isAutomaticLink = !gamespotLink || gamespotLink.startsWith('https://www.gamespot.com/search/');
+
+    const updatedDetails = {
+        title,
+        description,
+        genre,
+        releaseYear,
+        rating,
+        poster,
+        gamespotLink: isAutomaticLink ? makeGamespotLink(title) : gamespotLink
+    };
+
+    try {
+        const updatedGame = await GameModel.findByIdAndUpdate(req.params.id, updatedDetails, { new: true, runValidators: true });
+        res.json({ message: 'Game updated', game: updatedGame });
+    } catch (error) {
+        res.status(400).json({ message: 'Game could not be updated', error: error.message });
+    }
+});
+
 app.delete('/api/games/:id', async (req, res) => {
     const deletedGame = await GameModel.findByIdAndDelete(req.params.id);
     res.json({ message: 'Game removed from the vault', game: deletedGame });

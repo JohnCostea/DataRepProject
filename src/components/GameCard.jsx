@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { Link } from 'react-router-dom'
 import Card from 'react-bootstrap/Card'
 import Button from 'react-bootstrap/Button'
 import Badge from 'react-bootstrap/Badge'
@@ -26,9 +27,12 @@ function GameCard(props) {
         </Card.Subtitle>
         {typeof game.rating === 'number' && <Badge bg="success" className="mb-2">{game.rating} / 10</Badge>}
         <Card.Text>{game.description}</Card.Text>
-        <div className="d-flex gap-2">
-          <Button href={game.gamespotLink} target="_blank" variant="danger" size="sm">
+        <div className="d-flex flex-wrap gap-2">
+          <Button href={game.gamespotLink} target="_blank" variant="danger" size="sm" className="text-nowrap">
             View on GameSpot
+          </Button>
+          <Button as={Link} to={'/edit/' + game._id} variant="outline-light" size="sm">
+            Edit
           </Button>
           <Button variant="outline-secondary" size="sm" onClick={handleDelete}>
             Delete
