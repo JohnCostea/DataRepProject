@@ -19,7 +19,7 @@ This is still a work in progress. So far I have:
 - [x] The server makes a GameSpot search link from the title if no link is given
 - [x] Delete a game (asks you to confirm first)
 - [x] Edit a game
-- [ ] Search for a game by title
+- [x] Search for a game by title
 - [ ] Final styling
 - [x] User guide in the wiki
 
@@ -49,7 +49,7 @@ I kept the same layout we used in the labs: the React app is at the root of the 
 │   └── components/
 │       ├── GameNavbar.jsx   navigation bar
 │       ├── Home.jsx         welcome page
-│       ├── GameLibrary.jsx  loads the games from the server
+│       ├── GameLibrary.jsx  loads the games from the server and has the search box
 │       ├── GameGrid.jsx     lays out the list of games
 │       ├── GameCard.jsx     shows one game
 │       ├── AddGame.jsx      form to add a game

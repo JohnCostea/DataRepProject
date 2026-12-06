@@ -21,8 +21,10 @@ You don't need any technical knowledge to use GameVault. This guide walks you th
 3. [Seeing your games](#3-seeing-your-games)
 4. [Adding a game](#4-adding-a-game)
 5. [Reading more about a game on GameSpot](#5-reading-more-about-a-game-on-gamespot)
-6. [Deleting a game](#6-deleting-a-game)
-7. [Something not working?](#7-something-not-working)
+6. [Searching for a game](#6-searching-for-a-game)
+7. [Editing a game](#7-editing-a-game)
+8. [Deleting a game](#8-deleting-a-game)
+9. [Something not working?](#9-something-not-working)
 
 ---
 
@@ -87,7 +89,7 @@ Each game appears as a **card**. A card shows:
 - the **genre** and the **year** in brackets, e.g. *Platformer (2017)*
 - your **rating** in a small green box, e.g. **9 / 10**
 - the **description**
-- two buttons: **View on GameSpot** and **Delete**
+- three buttons: **View on GameSpot**, **Edit** and **Delete**
 
 If you haven't added any games yet, you'll see the message *"No games yet. Add one to get started."*
 
@@ -138,7 +140,36 @@ On any game card, click the red **View on GameSpot** button. GameSpot opens in a
 
 ---
 
-## 6. Deleting a game
+## 6. Searching for a game
+
+When you have lots of games, the search box makes it quick to find one.
+
+1. Go to **My Games**.
+2. Click in the box that says **Search by title...** above your games.
+3. Start typing part of the game's name, e.g. *hollow*.
+
+The list updates as you type, showing only the games whose name contains what you typed. It doesn't matter whether you use capital letters or not.
+
+- If nothing matches, you'll see a message like *No games match "zelda".*
+- To see all your games again, delete what you typed, or click the small **×** at the end of the search box.
+
+---
+
+## 7. Editing a game
+
+1. Go to **My Games**.
+2. Find the game you want to change and click its **Edit** button.
+3. The form opens with the game's current details already filled in.
+4. Change whatever you like, for example fix a typo or update your rating.
+5. Click the blue **Save Changes** button.
+
+You're taken back to **My Games**, where you'll see the updated game.
+
+> **Tip:** If you change a game's name and you never added your own GameSpot link, the **View on GameSpot** button automatically updates to search for the new name.
+
+---
+
+## 8. Deleting a game
 
 1. Go to **My Games**.
 2. Find the card of the game you want to remove.
@@ -151,7 +182,7 @@ On any game card, click the red **View on GameSpot** button. GameSpot opens in a
 
 ---
 
-## 7. Something not working?
+## 9. Something not working?
 
 | What you see | What to do |
 |---|---|
