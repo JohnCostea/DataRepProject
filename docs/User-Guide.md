@@ -49,6 +49,8 @@ GameVault runs on your own computer. The first time you use it, someone needs to
 
 You should now see the GameVault welcome page. 🎮
 
+![The GameVault welcome page](https://raw.githubusercontent.com/JohnCostea/DataRepProject/main/docs/images/01-home.png)
+
 > **Tip:** Keep both terminal windows open the whole time you're using GameVault. If you close them, the website stops working.
 
 ### Setting it up (first time only)
@@ -74,7 +76,9 @@ At the top of every page there is a dark bar with these links:
 | **My Games** | Shows all the games you have saved |
 | **Add Game** | Opens the form to add a new game |
 
-The welcome page also has two big buttons, **View my games** and **Add a game**, which do the same as the links above.
+The link for the page you're on is shown in white, so you always know where you are.
+
+The welcome page also has two big buttons, **View my games** and **Add a game**, which do the same as the links above. Below them, three boxes sum up what GameVault can do.
 
 ---
 
@@ -84,12 +88,23 @@ Click **My Games** at the top of the page.
 
 Each game appears as a **card**. A card shows:
 
-- the game's **poster** at the top (if you added one)
+- the game's **poster** at the top. If you didn't add a poster, you'll see a coloured box with the first letter of the game's name instead
 - the **name** of the game
 - the **genre** and the **year** in brackets, e.g. *Platformer (2017)*
-- your **rating** in a small green box, e.g. **9 / 10**
+- your **rating** in a small coloured box, e.g. **9 / 10**. The colour tells you at a glance how good the game is:
+  - 🟩 **green**: 8 to 10, a great game
+  - 🟨 **yellow**: 5 to 7, a good game
+  - 🟥 **red**: below 5, not one of your favourites
 - the **description**
 - three buttons: **View on GameSpot**, **Edit** and **Delete**
+
+![A single game card](https://raw.githubusercontent.com/JohnCostea/DataRepProject/main/docs/images/07-game-card.png)
+
+Here's what the **My Games** page looks like with a few games in it:
+
+![The My Games page](https://raw.githubusercontent.com/JohnCostea/DataRepProject/main/docs/images/02-my-games.png)
+
+*(The posters in these pictures are simple examples made for this guide. Yours will show whatever picture you add.)*
 
 If you haven't added any games yet, you'll see the message *"No games yet. Add one to get started."*
 
@@ -109,6 +124,10 @@ If you haven't added any games yet, you'll see the message *"No games yet. Add o
 | **Rating (0 to 10)** | How much you like it, from 0 (worst) to 10 (best) | Optional |
 | **Poster Image Link** | A web link to a picture of the game (see below) | Optional |
 | **GameSpot Link** | A web link to the game's page on GameSpot (see below) | Optional |
+
+Here's what the form looks like, filled in:
+
+![The Add a Game form, filled in](https://raw.githubusercontent.com/JohnCostea/DataRepProject/main/docs/images/03-add-game.png)
 
 3. Click the blue **Add Game** button.
 
@@ -148,7 +167,11 @@ When you have lots of games, the search box makes it quick to find one.
 2. Click in the box that says **Search by title...** above your games.
 3. Start typing part of the game's name, e.g. *hollow*.
 
-The list updates as you type, showing only the games whose name contains what you typed. It doesn't matter whether you use capital letters or not.
+The list updates as you type, showing only the games whose name contains what you typed. For example, typing *port* shows only **Portal 2**:
+
+![Searching for "port"](https://raw.githubusercontent.com/JohnCostea/DataRepProject/main/docs/images/04-search.png)
+
+It doesn't matter whether you use capital letters or not.
 
 - If nothing matches, you'll see a message like *No games match "zelda".*
 - To see all your games again, delete what you typed, or click the small **×** at the end of the search box.
@@ -160,6 +183,9 @@ The list updates as you type, showing only the games whose name contains what yo
 1. Go to **My Games**.
 2. Find the game you want to change and click its **Edit** button.
 3. The form opens with the game's current details already filled in.
+
+![The Edit Game form with the current details filled in](https://raw.githubusercontent.com/JohnCostea/DataRepProject/main/docs/images/05-edit-game.png)
+
 4. Change whatever you like, for example fix a typo or update your rating.
 5. Click the blue **Save Changes** button.
 
@@ -173,7 +199,10 @@ You're taken back to **My Games**, where you'll see the updated game.
 
 1. Go to **My Games**.
 2. Find the card of the game you want to remove.
-3. Click the **Delete** button on that card.
+3. Click the grey **Delete** button at the bottom of that card.
+
+![The Delete button on a game card](https://raw.githubusercontent.com/JohnCostea/DataRepProject/main/docs/images/06-delete-button.png)
+
 4. A small box pops up asking *"Delete [game name] from your vault?"*
    - Click **OK** to delete it. The game disappears from the list.
    - Click **Cancel** if you changed your mind. Nothing happens.
