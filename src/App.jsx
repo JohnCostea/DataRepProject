@@ -5,6 +5,7 @@ import GameLibrary from './components/GameLibrary.jsx'
 import AddGame from './components/AddGame.jsx'
 import EditGame from './components/EditGame.jsx'
 import PageNotFound from './components/PageNotFound.jsx'
+import PageFooter from './components/PageFooter.jsx'
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
           <Route path="*" element={<PageNotFound />} />
         </Routes>
       </div>
+      <PageFooter />
     </BrowserRouter>
   )
 }

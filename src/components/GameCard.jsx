@@ -4,6 +4,12 @@ import Card from 'react-bootstrap/Card'
 import Button from 'react-bootstrap/Button'
 import Badge from 'react-bootstrap/Badge'
 
+function ratingColour(rating) {
+  if (rating >= 8) return 'success'
+  if (rating >= 5) return 'warning'
+  return 'danger'
+}
+
 function GameCard(props) {
   const game = props.game
 
@@ -18,16 +24,24 @@ function GameCard(props) {
   }
 
   return (
-    <Card className="h-100">
-      {game.poster && <Card.Img variant="top" src={game.poster} className="game-poster" />}
-      <Card.Body>
+    <Card className="h-100 game-card">
+      {game.poster ? (
+        <Card.Img variant="top" src={game.poster} alt={game.title} className="game-poster" />
+      ) : (
+        <div className="game-poster poster-placeholder">{game.title.charAt(0)}</div>
+      )}
+      <Card.Body className="d-flex flex-column">
         <Card.Title>{game.title}</Card.Title>
         <Card.Subtitle className="mb-2 text-muted">
           {game.genre} {game.releaseYear && `(${game.releaseYear})`}
         </Card.Subtitle>
-        {typeof game.rating === 'number' && <Badge bg="success" className="mb-2">{game.rating} / 10</Badge>}
-        <Card.Text>{game.description}</Card.Text>
-        <div className="d-flex flex-wrap gap-2">
+        {typeof game.rating === 'number' && (
+          <div>
+            <Badge bg={ratingColour(game.rating)} className="mb-2">{game.rating} / 10</Badge>
+          </div>
+        )}
+        <Card.Text className="game-description">{game.description}</Card.Text>
+        <div className="d-flex flex-wrap gap-2 mt-auto">
           <Button href={game.gamespotLink} target="_blank" variant="danger" size="sm" className="text-nowrap">
             View on GameSpot
           </Button>
