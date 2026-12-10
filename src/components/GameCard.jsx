@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import axios from 'axios'
 import { Link } from 'react-router-dom'
 import Card from 'react-bootstrap/Card'
@@ -12,6 +13,7 @@ function ratingColour(rating) {
 
 function GameCard(props) {
   const game = props.game
+  const [posterFailed, setPosterFailed] = useState(false)
 
   const handleDelete = () => {
     if (!window.confirm(`Delete ${game.title} from your vault?`)) {
@@ -25,8 +27,14 @@ function GameCard(props) {
 
   return (
     <Card className="h-100 game-card">
-      {game.poster ? (
-        <Card.Img variant="top" src={game.poster} alt={game.title} className="game-poster" />
+      {game.poster && !posterFailed ? (
+        <Card.Img
+          variant="top"
+          src={game.poster}
+          alt={game.title}
+          className="game-poster"
+          onError={() => setPosterFailed(true)}
+        />
       ) : (
         <div className="game-poster poster-placeholder">{game.title.charAt(0)}</div>
       )}
