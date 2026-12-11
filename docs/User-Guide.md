@@ -104,7 +104,7 @@ Here's what the **My Games** page looks like with a few games in it:
 
 ![The My Games page](https://raw.githubusercontent.com/JohnCostea/DataRepProject/main/docs/images/02-my-games.png)
 
-*(The posters in these pictures are simple examples made for this guide. Yours will show whatever picture you add.)*
+*(Some of the other screenshots in this guide use simple example posters. Your cards will show whatever picture you add.)*
 
 If you haven't added any games yet, you'll see the message *"No games yet. Add one to get started."*
 
