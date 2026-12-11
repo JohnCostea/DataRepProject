@@ -44,8 +44,6 @@ The labs showed us how to do create, read, update and delete with a list of movi
 
 ## Project structure
 
-I kept the same layout we used in the labs: the React app is at the root of the repo and the server is in the `BackEnd` folder.
-
 ```
 ├── BackEnd/
 │   └── server.cjs           Express server, Mongoose schema and all the API routes
