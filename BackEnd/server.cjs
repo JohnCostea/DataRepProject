@@ -77,7 +77,7 @@ app.put('/api/games/:id', async (req, res) => {
     };
 
     try {
-        const updatedGame = await GameModel.findByIdAndUpdate(req.params.id, updatedDetails, { new: true, runValidators: true });
+        const updatedGame = await GameModel.findByIdAndUpdate(req.params.id, updatedDetails, { returnDocument: 'after', runValidators: true });
         res.json({ message: 'Game updated', game: updatedGame });
     } catch (error) {
         res.status(400).json({ message: 'Game could not be updated', error: error.message });
